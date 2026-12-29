@@ -52,12 +52,22 @@ class MatrixFactorization:
         for epoch in range(1, self.epochs + 1):
             # Users' step: the targets leave out what the films explain on their own.
             _solve_side(
-                by_user, i, r - self.mu - self.item_bias[i], self.Q, self.P, self.user_bias,
+                by_user,
+                i,
+                r - self.mu - self.item_bias[i],
+                self.Q,
+                self.P,
+                self.user_bias,
                 self.regularization,
             )
             # Films' step: the same with the roles swapped.
             _solve_side(
-                by_item, u, r - self.mu - self.user_bias[u], self.P, self.Q, self.item_bias,
+                by_item,
+                u,
+                r - self.mu - self.user_bias[u],
+                self.P,
+                self.Q,
+                self.item_bias,
                 self.regularization,
             )
             self.history.append(self.objective(u, i, r))
@@ -77,8 +87,10 @@ class MatrixFactorization:
         """L: squared error plus the penalty, as defined above."""
         raw = self.mu + self.user_bias[u] + self.item_bias[i] + np.sum(self.P[u] * self.Q[i], 1)
         penalty = (
-            np.sum(self.user_bias**2) + np.sum(self.P**2)
-            + np.sum(self.item_bias**2) + np.sum(self.Q**2)
+            np.sum(self.user_bias**2)
+            + np.sum(self.P**2)
+            + np.sum(self.item_bias**2)
+            + np.sum(self.Q**2)
         )
         return float(np.sum((r - raw) ** 2) + self.regularization * penalty)
 

@@ -51,7 +51,7 @@ class ItemItem:
         if k < top.shape[0] - 1:
             weakest = np.argpartition(top, -k, axis=0)[:-k]
             np.put_along_axis(top, weakest, 0.0, axis=0)
-        self._ranking = centred @ top
+        self.top = top
         return self
 
     def predict(self, u: np.ndarray, i: np.ndarray) -> np.ndarray:
@@ -61,7 +61,7 @@ class ItemItem:
             rated = self._rated_items[user]
             similar = self.similarity[rated, item]
             if len(rated) > self.neighbours:
-                keep = np.argpartition(similar, -self.neighbours)[-self.neighbours:]
+                keep = np.argpartition(similar, -self.neighbours)[-self.neighbours :]
                 rated, similar = rated[keep], similar[keep]
             total = similar.sum()
             offset = similar @ self._centred[user, rated] / total if total > 0 else 0.0
@@ -70,8 +70,8 @@ class ItemItem:
 
     def scores(self, u: int) -> np.ndarray:
         """A score per film for ranking: the similarity-weighted sum of centred ratings."""
-        return self._ranking[u].astype(np.float64)
+        return (self._centred[u] @ self.top).astype(np.float64)
 
     def similar_to(self, i: int, among: np.ndarray) -> np.ndarray:
-        """How similar each film in ``among`` is to film ``i`` (before keeping neighbours)."""
+        """How similar each film in ``among`` is to film ``i``."""
         return self.similarity[among, i]
