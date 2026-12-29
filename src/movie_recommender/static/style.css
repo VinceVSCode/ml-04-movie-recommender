@@ -1,0 +1,59 @@
+/* Light theme by default; dark when the system asks for it, or when chosen with the button. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --text: #1f2328; --muted: #59636e; --border: #d0d7de;
+  --accent: #0b5cad; --popup: #1f2328; --popup-text: #ffffff;
+  --popularity: #8250df; --item-item: #1a7f37; --matrix-factorization: #bc4c00; --explorer: #0b5cad;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117; --panel: #161b22; --text: #e6edf3; --muted: #9198a1; --border: #30363d;
+    --accent: #4493f8; --popup: #e6edf3; --popup-text: #0d1117;
+    --popularity: #a371f7; --item-item: #3fb950; --matrix-factorization: #f0883e; --explorer: #4493f8;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117; --panel: #161b22; --text: #e6edf3; --muted: #9198a1; --border: #30363d;
+  --accent: #4493f8; --popup: #e6edf3; --popup-text: #0d1117;
+  --popularity: #a371f7; --item-item: #3fb950; --matrix-factorization: #f0883e; --explorer: #4493f8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header, main, footer { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding-top: 1.25rem; }
+h1 { font-size: 1.6rem; margin: 0; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 .25rem; }
+.muted, footer { color: var(--muted); }
+footer { font-size: .85rem; padding: 2rem 1.25rem; }
+.tabs { display: flex; gap: .25rem; margin: 1rem 0 0; border-bottom: 1px solid var(--border); }
+.tabs a { padding: .5rem .9rem; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
+.tabs a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin: 1rem 0; }
+.controls label { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); }
+input, button, .button { font: inherit; padding: .4rem .7rem; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--text); }
+button[type="submit"] { background: var(--accent); border-color: var(--accent); color: #fff; cursor: pointer; }
+.ghost { cursor: pointer; text-decoration: none; display: inline-block; }
+.error { padding: .6rem .9rem; border: 1px solid #cf222e; border-radius: 6px; color: #cf222e; }
+.cards { list-style: none; padding: 0; margin: .75rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; }
+.card { position: relative; background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--model); border-radius: 8px; padding: .8rem .9rem; outline: none; }
+.card:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+.card.popularity { --model: var(--popularity); }
+.card.item-item { --model: var(--item-item); }
+.card.matrix-factorization { --model: var(--matrix-factorization); }
+.card.explorer { --model: var(--explorer); }
+.tag { font-size: .75rem; color: var(--model); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+.card h3 { font-size: 1rem; margin: .2rem 0; }
+.card p { margin: .15rem 0; font-size: .9rem; }
+.genres, .stars { color: var(--muted); }
+.popup { visibility: hidden; opacity: 0; position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 6px); background: var(--popup); color: var(--popup-text); border-radius: 8px; padding: .6rem .75rem; font-size: .85rem; transition: opacity .12s; pointer-events: none; }
+.popup p { margin: .25rem 0 0; }
+.popup .muted { color: inherit; opacity: .75; }
+.card:hover .popup, .card:focus .popup, .help:hover .popup, .help:focus .popup { visibility: visible; opacity: 1; }
+.explore { margin-top: 1rem; }
+.explore .cards { grid-template-columns: repeat(2, 1fr); max-width: 36rem; }
+.with-help { display: flex; align-items: center; gap: .5rem; }
+.help { position: relative; display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 1px solid var(--border); font-size: .8rem; cursor: help; font-weight: 400; }
+.help .popup { width: 22rem; left: 0; right: auto; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: .45rem .7rem; border-bottom: 1px solid var(--border); font-size: .92rem; }
+th { color: var(--muted); font-weight: 600; }
+tr.recent td { background: color-mix(in srgb, var(--explorer) 10%, transparent); }
