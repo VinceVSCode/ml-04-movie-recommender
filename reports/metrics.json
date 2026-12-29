@@ -1,0 +1,52 @@
+{
+  "models": {
+    "popularity": {
+      "precision_at_k": 0.032698902606309366,
+      "ndcg_at_k": 0.04517311634580572,
+      "rmse": 1.0078508526663017
+    },
+    "item-item": {
+      "precision_at_k": 0.04417009602194683,
+      "ndcg_at_k": 0.0623563610975929,
+      "rmse": 0.9604568398229131
+    },
+    "matrix factorization": {
+      "precision_at_k": 0.023954046639231424,
+      "ndcg_at_k": 0.03385130412830427,
+      "rmse": 0.9392624171859987
+    },
+    "combined list": {
+      "precision_at_k": 0.04233539094650095,
+      "ndcg_at_k": 0.055627292993224796
+    },
+    "explorer": {
+      "hit_rate": 0.050525952750474216
+    }
+  },
+  "users_evaluated": 5832,
+  "seconds": {
+    "train": 41.4,
+    "evaluate": 63.9
+  },
+  "settings": {
+    "seed": 42,
+    "test_per_user": 10,
+    "relevant_stars": 4,
+    "top_k": 10,
+    "prior_ratings": 20,
+    "neighbours": 30,
+    "shrink": 25,
+    "factors": 32,
+    "epochs": 12,
+    "regularization": 5.0,
+    "init_scale": 0.1,
+    "slots_popularity": 3,
+    "slots_item_item": 3,
+    "slots_matrix_factorization": 2,
+    "slots_explorer": 2,
+    "explorer_window": 5,
+    "explorer_recent_chance": 0.8,
+    "explorer_popular_share": 0.1,
+    "max_threads": 2
+  }
+}
