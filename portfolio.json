@@ -1,0 +1,21 @@
+{
+  "id": "ml-04",
+  "title": "Movie Recommender",
+  "track": "machine-learning",
+  "summary": "[ONE-SENTENCE SUMMARY]",
+  "skills": [
+    "Recommender Systems",
+    "Collaborative Filtering",
+    "Matrix Factorization",
+    "Ranking Metrics",
+    "Pandas",
+    "FastAPI"
+  ],
+  "repo": "https://github.com/VinceVSCode/ml-04-movie-recommender",
+  "demo_url": null,
+  "thumbnail": "docs/media/thumbnail.png",
+  "demo_media": "docs/media/demo.png",
+  "run_command": "[COMMAND THAT RUNS THE PROJECT]",
+  "status": "in-progress",
+  "version": "0.1.0"
+}
