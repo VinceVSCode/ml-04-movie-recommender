@@ -93,7 +93,8 @@ MovieLens 1M (1,000,209 ratings, 6,040 users, 3,706 films)
   factorization and 2 from the explorer, never repeating a film or showing a rated one. A new
   user gets popular films in the first 8 slots.
 - **The app** (`app.py`, `templates/`, `static/`): suggestions as cards; hovering a card shows
-  which model suggested it and why; the explorer's films are apart, with a popup on how it
+  which model suggested it and why, and clicking it keeps that popup open, with a darker frame,
+  until you click elsewhere or press Escape; the explorer's films are apart, with a popup on how it
   works; a user number box, a Random user button and a New user link; a genre search; the
   rating history on its own tab; light and dark themes. The same data is in a JSON API:
   `/api/users/{id}/suggestions?genre=`, `/api/users/{id}/history`, `/api/genres`,
