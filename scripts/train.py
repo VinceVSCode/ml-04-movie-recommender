@@ -1,11 +1,13 @@
 """Train the four models, save them, and write the results.
 
-Usage: python scripts/train.py
+Usage: python scripts/train.py [--if-missing]
 
 It downloads MovieLens 1M the first time (6 MB, into data/raw/), splits each user's
 latest ratings off as the test set, trains popularity, item-item and matrix
 factorization, saves everything to models/recommender.npz, and writes reports/metrics.json,
 reports/metrics.md and reports/figures/comparison.png. Every setting is in config.py.
+With --if-missing it does nothing when models/recommender.npz already exists (Docker
+Compose uses this, so later runs go straight to the app).
 """
 
 from __future__ import annotations
@@ -33,8 +35,12 @@ from movie_recommender.reports import write_reports  # noqa: E402
 from movie_recommender.split import temporal_split  # noqa: E402
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     s = SETTINGS
+    args = sys.argv[1:] if argv is None else argv
+    if "--if-missing" in args and (s.model_dir / "recommender.npz").exists():
+        print("The models are already trained (models/recommender.npz), so training is skipped.")
+        return 0
     start = time.perf_counter()
     download(s)
     data = load(s)
