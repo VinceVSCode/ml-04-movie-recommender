@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% macro film(c) %}
-<li class="card {{ c.model | replace(' ', '-') }}" tabindex="0">
+<li class="card {{ c.model | replace(' ', '-') }}" tabindex="0" role="button" aria-label="{{ c.title }}: show which model suggested it and why">
   <h3>{{ c.title }}</h3>
   <p class="genres">{{ c.genres | join(" · ") }}</p>
   <p class="stars">{{ c.average }}★ average · {{ "{:,}".format(c.ratings) }} ratings</p>
@@ -14,12 +14,12 @@
 {% block content %}
 {% if not error %}
 <h2>{% if user == "new" %}Suggestions for a new user{% else %}Suggestions for user {{ user }}{% endif %}{% if genre %} in {{ genre }}{% endif %}</h2>
-<p class="muted">Hover over a film, or tab to it, to see which model suggested it and why.</p>
+<p class="muted">Hover over a film to see which model suggested it and why; click it to keep that open, and click elsewhere (or press Escape) to close it.</p>
 <ol class="cards">{% for c in main %}{{ film(c) }}{% endfor %}</ol>
 {% if explore %}
 <section class="explore">
   <h2 class="with-help">To explore
-    <span class="help" tabindex="0">?<span class="popup" role="tooltip">{{ explorer_info }}</span></span>
+    <span class="help" tabindex="0" role="button" aria-label="How the explorer works">?<span class="popup" role="tooltip">{{ explorer_info }}</span></span>
   </h2>
   <ol class="cards">{% for c in explore %}{{ film(c) }}{% endfor %}</ol>
 </section>

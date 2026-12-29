@@ -13,3 +13,10 @@
     });
   });
 })();
+
+// Escape closes a pinned popup by moving focus away from its card.
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && document.activeElement && document.activeElement.blur) {
+    document.activeElement.blur();
+  }
+});
