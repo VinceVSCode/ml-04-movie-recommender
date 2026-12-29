@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Movie recommender{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <h1>Movie recommender</h1>
+      <button type="button" id="theme" class="ghost" aria-label="Switch between light and dark">Theme</button>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a href="/?user={{ user }}{% if genre %}&genre={{ genre }}{% endif %}" {% if tab == "suggestions" %}aria-current="page"{% endif %}>Suggestions</a>
+      <a href="/history?user={{ user }}" {% if tab == "history" %}aria-current="page"{% endif %}>Rating history</a>
+    </nav>
+    <form class="controls" action="{{ '/history' if tab == 'history' else '/' }}" method="get">
+      <label>User <input name="user" value="{{ user if user is not none else '' }}" inputmode="numeric" size="8" placeholder="1 to 6040"></label>
+      {% if tab == "suggestions" %}
+      <label>Genre <input name="genre" value="{{ genre }}" list="genre-list" placeholder="any genre" size="14"></label>
+      <datalist id="genre-list">{% for g in genres %}<option value="{{ g }}">{% endfor %}</datalist>
+      {% endif %}
+      <button type="submit">Show</button>
+      <a class="button ghost" href="/random?tab={{ tab }}">Random user</a>
+      {% if tab == "suggestions" %}<a class="button ghost" href="/?user=new">New user</a>{% endif %}
+    </form>
+  </header>
+  <main>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Data: MovieLens 1M (GroupLens, University of Minnesota), used for research and learning only. Version {{ version }}.</footer>
+</body>
+</html>

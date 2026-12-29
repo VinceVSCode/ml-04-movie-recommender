@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Rating history · Movie recommender{% endblock %}
+{% block content %}
+{% if not error %}
+{% if user == "new" %}
+<p>A new user has no ratings yet.</p>
+{% else %}
+<h2>Rating history of user {{ user }}</h2>
+<p class="muted">{{ rows | length }} ratings, newest first. The explorer looks at the first {{ window }}.</p>
+<table>
+  <thead><tr><th>Rated on</th><th>Film</th><th>Genres</th><th>Stars</th></tr></thead>
+  <tbody>
+  {% for r in rows %}<tr{% if loop.index <= window %} class="recent"{% endif %}><td>{{ r.rated_on }}</td><td>{{ r.title }}</td><td>{{ r.genres | join(" · ") }}</td><td>{{ "★" * r.stars }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endif %}
+{% endblock %}
