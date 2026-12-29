@@ -39,7 +39,10 @@ class ItemItem:
         norms = np.sqrt(np.diag(dot))
         similarity = dot / np.maximum(np.outer(norms, norms), 1e-9)
         shared = rated.T @ rated
-        similarity *= shared / (shared + self.shrink)
+        # n / (n + shrink); films no user rated together get 0.
+        similarity *= np.divide(
+            shared, shared + self.shrink, out=np.zeros_like(shared), where=shared > 0
+        )
         np.fill_diagonal(similarity, 0.0)
         similarity[similarity < 0] = 0.0
         self.similarity = similarity.astype(np.float32)
