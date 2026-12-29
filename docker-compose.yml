@@ -1,5 +1,22 @@
 # Keep this file to what a local run on another machine needs.
-# Add ports, volumes or other services only when the project uses them.
+# `docker compose up` trains once (a few minutes), then starts the app at http://127.0.0.1:8000.
+# Later runs find models/recommender.npz and start the app at once.
 services:
+  train:
+    build: .
+    command: ["python", "scripts/train.py", "--if-missing"]
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+
   app:
     build: .
+    depends_on:
+      train:
+        condition: service_completed_successfully
+    volumes:
+      - ./models:/app/models
+    ports:
+      # Only this computer can reach the app.
+      - "127.0.0.1:8000:8000"
